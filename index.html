@@ -179,36 +179,6 @@ select{font-family:var(--mono);font-size:14px}
 .btn.ghost{border-style:dashed;color:var(--muted)}
 
 
-/* ---------- panel ---------- */
-.kpis{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px dashed var(--ink3)}
-.kpis .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(26px,8.5vw,34px);font-weight:600;color:var(--amber);line-height:1}
-.kpis .lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.kpis .sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.03em}
-.kpis .der{text-align:right;flex-shrink:0}
-.kpis .med{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:19px;font-weight:600;line-height:1}
-.grafico{margin:18px 0 4px}
-.grafico svg{display:block;width:100%;height:auto}
-.leyenda{display:flex;gap:14px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
-.leyenda i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
-.proy{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:18px;padding:13px 14px;border:1px solid var(--ink3);border-left:2px solid var(--amber);border-radius:0 10px 10px 0;background:var(--ink2)}
-.proy .t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.proy .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:20px;font-weight:600;margin-top:4px}
-.proy .d{font-family:var(--mono);font-size:12px;text-align:right;line-height:1.5}
-.secc{display:flex;align-items:baseline;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:26px 0 2px}
-.cat{padding:13px 0;border-top:1px solid var(--ink3)}
-.cat .fila{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.cat .nom{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cat .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer}
-.cat .num b{color:var(--paper);font-weight:600}
-.barra{position:relative;height:9px;background:var(--ink2);border-radius:5px;margin-top:9px}
-.barra .relleno{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
-.barra .hoy{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--paper);opacity:.6;border-radius:1px}
-.cat .pie{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11px;margin-top:7px;letter-spacing:.03em}
-.est{font-weight:700;letter-spacing:.08em}
-.est.ok{color:var(--jade)} .est.al{color:var(--amber)} .est.ex{color:var(--alert)} .est.gr{color:var(--ink4)}
-.edit{width:110px;background:var(--ink);border:1px solid var(--amber);border-radius:6px;color:var(--paper);
-  font-family:var(--mono);font-size:12px;padding:3px 6px;text-align:right}
-
 /* ---------- tabs ---------- */
 .tabs{
   position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--ink);
@@ -360,18 +330,8 @@ select{font-family:var(--mono);font-size:14px}
   </main>
 
 
-  <!-- ============ PANEL ============ -->
-  <main class="view" id="viewPanel" hidden>
-    <div class="field" style="margin-top:0">
-      <label class="lbl" for="perPanel">Período</label>
-      <select id="perPanel"></select>
-    </div>
-    <div id="panelBody"></div>
-  </main>
-
   <nav class="tabs">
     <button id="tabCap" aria-selected="true">Capturar</button>
-    <button id="tabPanel" aria-selected="false">Panel</button>
     <button id="tabList" aria-selected="false">Registro</button>
   </nav>
 </div>
@@ -783,50 +743,6 @@ function cargarParaEditar(g){
 }
 
 
-/* ---------------- presupuesto del hogar (mismo que el tracker) ---------------- */
-const MESES_PPTO = ['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
-const seis = v => [v,v,v,v,v,v];
-const PPTO = {
-  'Colegio (colegiatura UF)'          : [1090000,1093000,1096000,1100000,1103000,1106000],
-  'Colegio: textos y útiles'          : [0,0,0,0,0,66293],
-  'Clases de violín'                  : seis(90000),
-  'Isapre Colmena'                    : seis(360000),
-  'Crédito automotriz'                : seis(400000),
-  'Gastos comunes'                    : seis(55000),
-  'Seguros'                           : [129000,109000,109000,95000,109000,109000],
-  'Suscripciones digitales'           : [75000,50000,50000,55000,50000,50000],
-  'Comisiones bancarias'              : seis(12000),
-  'Cuentas casa — Gas'                : [200000,283120,307063,180000,70000,45000],
-  'Cuentas casa — Luz'                : [100000,100000,75000,75000,70000,90000],
-  'Cuentas casa — Agua'               : [50000,45000,40000,40000,40000,40000],
-  'Cuentas casa — Autopistas'         : seis(36000),
-  'Cuentas casa — GTD internet'       : seis(36000),
-  'Cuentas casa — Movistar/Khipu'     : seis(21000),
-  'Supermercado'                      : seis(600000),
-  'Comida — Feria'                    : seis(120000),
-  'Comida — Panadería y varios'       : seis(80000),
-  'Combustible'                       : [120000,60000,60000,60000,60000,60000],
-  'Transporte y peajes'               : seis(50000),
-  'Salud y farmacia'                  : seis(30000),
-  'Gastos Casa (jardinero+mantención+materiales)': seis(80000),
-  'Mantención Auto'                   : seis(30000),
-  'Comer fuera (Restaurante)'         : seis(200000),
-  'Entretenimiento'                   : seis(60000),
-  'Regalos y celebraciones'           : seis(40000),
-  'Ropa'                              : seis(30000),
-  'Viaje Amanda (Raitrai)'            : seis(118000),
-  'Colchón imprevistos'               : seis(100000)
-};
-/* líneas de monto fijo: se pagan de una vez, no acumulan durante el mes */
-const PAGO_UNICO = new Set(['Colegio (colegiatura UF)','Colegio: textos y útiles','Clases de violín','Isapre Colmena','Crédito automotriz',
-  'Gastos comunes','Seguros','Cuentas casa — Gas','Cuentas casa — Luz','Cuentas casa — Agua',
-  'Cuentas casa — GTD internet','Viaje Amanda (Raitrai)']);
-/* las que Franklin sigue de cerca: variables y con margen de gestión */
-const SEGUIMIENTO = ['Supermercado','Comida — Feria','Comida — Panadería y varios','Comer fuera (Restaurante)',
-  'Transporte y peajes','Gastos Casa (jardinero+mantención+materiales)','Entretenimiento','Regalos y celebraciones',
-  'Cuentas casa — Gas','Cuentas casa — Luz','Cuentas casa — Agua','Cuentas casa — Autopistas',
-  'Seguros','Suscripciones digitales'];
-
 /* nombres cortos que usó una versión anterior de la app: se corrigen en el registro */
 const MIGRAR = {
   'Gastos Casa'                       : 'Gastos Casa (jardinero+mantención+materiales)',
@@ -838,79 +754,6 @@ const MIGRAR = {
 /* líneas que el presupuesto vigente unificó: se agrupan solo para mostrar,
    el registro conserva el nombre original para no romper la exportación */
 const canon = l => MIGRAR[l] || l;
-
-/* meta del plan de recorte, columna J del tracker. Solo los meses que la tienen definida. */
-const META = {
-  '2026-09': {
-    'Colegio (colegiatura UF)':1096000, 'Clases de violín':90000, 'Isapre Colmena':397590,
-    'Crédito automotriz':399883, 'Gastos comunes':55000, 'Seguros':95000,
-    'Suscripciones digitales':40000, 'Comisiones bancarias':3000, 'Cuentas casa — Gas':307063,
-    'Cuentas casa — Luz':85000, 'Cuentas casa — Agua':40000, 'Cuentas casa — Autopistas':20000,
-    'Cuentas casa — GTD internet':36000, 'Cuentas casa — Movistar/Khipu':21000,
-    'Supermercado':600000, 'Comida — Feria':100000, 'Comida — Panadería y varios':40000,
-    'Combustible':50000, 'Transporte y peajes':25000, 'Salud y farmacia':25000,
-    'Gastos Casa (jardinero+mantención+materiales)':30000, 'Mantención Auto':0,
-    'Comer fuera (Restaurante)':80000, 'Entretenimiento':0, 'Regalos y celebraciones':30000,
-    'Ropa':0, 'Viaje Amanda (Raitrai)':118000, 'Colchón imprevistos':0
-  },
-  '2026-10': {
-    'Colegio (colegiatura UF)':1100000, 'Clases de violín':90000, 'Isapre Colmena':390000,
-    'Crédito automotriz':399883, 'Gastos comunes':55000, 'Seguros':95000,
-    'Suscripciones digitales':40000, 'Comisiones bancarias':3000, 'Cuentas casa — Gas':180000,
-    'Cuentas casa — Luz':75000, 'Cuentas casa — Agua':40000, 'Cuentas casa — Autopistas':20000,
-    'Cuentas casa — GTD internet':25000, 'Cuentas casa — Movistar/Khipu':21000,
-    'Supermercado':520000, 'Comida — Feria':100000, 'Comida — Panadería y varios':40000,
-    'Combustible':50000, 'Transporte y peajes':25000, 'Salud y farmacia':25000,
-    'Gastos Casa (jardinero+mantención+materiales)':30000, 'Mantención Auto':20000,
-    'Comer fuera (Restaurante)':80000, 'Entretenimiento':15000, 'Regalos y celebraciones':30000,
-    'Ropa':0, 'Viaje Amanda (Raitrai)':118000, 'Colchón imprevistos':0
-  }
-};
-/* cuotas comprometidas del mes: no se capturan, pero pesan en el total */
-const CUOTAS = { '2026-08':1153416, '2026-09':1066406, '2026-10':852022, '2026-11':773694, '2026-12':418870 };
-
-const hayMeta = per => !!META[per];
-function metaDe(linea, per){
-  const m = META[per];
-  return (m && m[linea] != null) ? m[linea] : null;
-}
-/* referencia activa del panel: la meta cuando existe, si no el presupuesto */
-function refDe(linea, per){
-  if (refModo === 'meta'){ const m = metaDe(linea, per); if (m !== null) return m; }
-  return pptoDe(linea, per);
-}
-
-function pptoDe(linea, periodo){
-  const ov = (ajustes.ppto||{})[periodo];
-  if (ov && ov[linea] != null) return ov[linea];
-  const fila = PPTO[linea];
-  if (!fila) return 0;
-  const i = MESES_PPTO.indexOf(periodo);
-  return i >= 0 ? fila[i] : fila[fila.length-1];
-}
-
-/* avance del período: promedio entre el mes calendario y el ciclo de tarjeta (23 al 22) */
-function avanceDe(periodo){
-  const [y,m] = periodo.split('-').map(Number);
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const frac = (ini,fin) => hoy<=ini ? 0 : hoy>=fin ? 1 : (hoy-ini)/(fin-ini);
-  const cal = frac(new Date(y,m-1,1),  new Date(y,m,0));
-  const tc  = frac(new Date(y,m-2,23), new Date(y,m-1,22));
-  return { cal, tc, avance:(cal+tc)/2, ini:new Date(y,m-2,23), fin:new Date(y,m,0) };
-}
-
-function proyectar(real, ppto, unico, avance){
-  if (unico) return real>0 ? real : ppto;
-  if (real===0 || avance===0) return ppto;
-  return Math.round(Math.max(real, real/avance));
-}
-function estadoDe(real, ppto, unico, avance){
-  if (ppto===0) return real>0 ? ['REVISAR','al'] : ['—','gr'];
-  if (real>ppto) return ['EXCEDIDO','ex'];
-  if (unico) return real>0 ? ['PAGADO','ok'] : ['PENDIENTE','gr'];
-  if (real > ppto*avance*1.15) return ['ALERTA','al'];
-  return ['EN LÍNEA','ok'];
-}
 
 /* ---------------- exportar ---------------- */
 const COLS = ['Fecha','Detalle','Cuenta/Medio','Línea de presupuesto','Monto CLP','Comentario','¿Posible duplicado?'];
@@ -1011,206 +854,14 @@ async function copiar(texto, msg){
 }
 
 
-/* ---------------- panel de control ---------------- */
-let verTodasCat = false;
-let refModo = 'meta';        /* 'meta' o 'ppto' · la meta manda cuando el mes la tiene
-                                (ingreso recurrente $0: el número que obliga es la meta) */
-
-function curvaSVG(items, presu, av){
-  const W=700, H=180, mL=4, mR=4, mT=10, mB=18;
-  const dias = Math.round((av.fin - av.ini)/86400000) + 1;
-  const acum = new Array(dias).fill(0);
-  items.forEach(g=>{
-    const [y,m,d] = g.fecha.split('-').map(Number);
-    let i = Math.round((new Date(y,m-1,d) - av.ini)/86400000);
-    i = Math.max(0, Math.min(dias-1, i));
-    acum[i] += g.monto;
-  });
-  for (let i=1;i<dias;i++) acum[i] += acum[i-1];
-  const hoyIdx = Math.max(0, Math.min(dias-1, Math.round((new Date().setHours(0,0,0,0) - av.ini)/86400000)));
-  const tope = Math.max(presu, acum[dias-1], 1) * 1.06;
-  const X = i => mL + (W-mL-mR) * (dias<2?0:i/(dias-1));
-  const Y = v => mT + (H-mT-mB) * (1 - v/tope);
-  /* la curva se dibuja solo hasta hoy */
-  const hasta = hoyIdx;
-  let d = '';
-  for (let i=0;i<=hasta;i++) d += (i?'L':'M') + X(i).toFixed(1) + ' ' + Y(acum[i]).toFixed(1) + ' ';
-  const area = d + `L ${X(hasta).toFixed(1)} ${Y(0)} L ${X(0).toFixed(1)} ${Y(0)} Z`;
-  const excede = acum[hasta] > presu*((hasta+1)/dias)*1.15;
-  const col = acum[hasta] > presu ? 'var(--alert)' : excede ? 'var(--amber)' : 'var(--jade)';
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Gasto acumulado del período contra el ritmo del presupuesto">
-    <line x1="${mL}" y1="${Y(0)}" x2="${W-mR}" y2="${Y(0)}" stroke="var(--ink3)" stroke-width="1"/>
-    <line x1="${mL}" y1="${Y(presu)}" x2="${W-mR}" y2="${Y(presu)}" stroke="var(--ink4)" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="${X(0)}" y1="${Y(0)}" x2="${X(dias-1)}" y2="${Y(presu)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
-    <path d="${area}" fill="${col}" opacity="0.13"/>
-    <path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <line x1="${X(hasta).toFixed(1)}" y1="${mT}" x2="${X(hasta).toFixed(1)}" y2="${Y(0)}" stroke="var(--ink4)" stroke-width="1"/>
-    <circle cx="${X(hasta).toFixed(1)}" cy="${Y(acum[hasta]).toFixed(1)}" r="4" fill="${col}"/>
-    <text x="${X(hasta).toFixed(1)}" y="${H-5}" fill="var(--muted)" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">hoy</text>
-    <text x="${mL+3}" y="${(Y(presu)-5).toFixed(1)}" fill="var(--ink4)" font-size="11" font-family="ui-monospace,monospace">presupuesto</text>
-  </svg>`;
-}
-
-function renderPanel(){
-  const sel = $('perPanel');
-  const prev = sel.value;
-  const pers = periodosDisponibles();
-  sel.innerHTML = '';
-  pers.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=periodoLabel(p); sel.appendChild(o); });
-  const actual = periodoDe(hoyISO(),'calendario');
-  sel.value = pers.includes(prev) ? prev : (pers.includes(actual) ? actual : pers[0]);
-  const per = sel.value;
-
-  const av = avanceDe(per);
-  const delPeriodo = gastos.filter(g=>g.periodo===per);
-  const lineas = verTodasCat
-    ? [...new Set(LINEAS.filter(l=>!l.startsWith('—')).map(canon))]
-    : SEGUIMIENTO;
-
-  const usandoMeta = refModo==='meta' && hayMeta(per);
-
-  const filas = lineas.map(l=>{
-    const real  = delPeriodo.filter(g=>canon(g.linea)===l).reduce((s,g)=>s+g.monto,0);
-    const ppto  = pptoDe(l, per);
-    const meta  = metaDe(l, per);
-    const ref   = refDe(l, per);
-    const unico = PAGO_UNICO.has(l);
-    const [est, cls] = estadoDe(real, ref, unico, av.avance);
-    return { linea:l, real, ppto, meta, ref, unico, est, cls, proy:proyectar(real, ref, unico, av.avance) };
-  }).sort((a,b)=>{
-    const ord = {ex:0, al:1, ok:2, gr:3};
-    if (ord[a.cls] !== ord[b.cls]) return ord[a.cls]-ord[b.cls];
-    return (b.ref?b.real/b.ref:0) - (a.ref?a.real/a.ref:0);
-  });
-
-  const totReal = filas.reduce((s,f)=>s+f.real,0);
-  const totPpto = filas.reduce((s,f)=>s+f.ref,0);
-  const totOtro = filas.reduce((s,f)=>s+(usandoMeta ? f.ppto : (f.meta!==null?f.meta:f.ppto)),0);
-  const totProy = filas.reduce((s,f)=>s+f.proy,0);
-  const desvio  = totProy - totPpto;
-  const cuotas  = CUOTAS[per] || 0;
-  const totMes  = delPeriodo.reduce((s,g)=>s+g.monto,0);
-  const seguidos = new Set(lineas);
-  const enSet = g => seguidos.has(canon(g.linea));
-  const fuera = totMes - totReal;
-
-  const pct = totPpto ? totReal/totPpto : 0;
-  const itemsSeguidos = delPeriodo.filter(enSet);
-
-  let h = '';
-  if (hayMeta(per)) h += `
-  <div class="chips" style="margin-bottom:16px">
-    <button class="chip" id="refMeta" aria-pressed="${usandoMeta}">Meta de recorte</button>
-    <button class="chip" id="refPpto" aria-pressed="${!usandoMeta}">Presupuesto</button>
-  </div>`;
-  h += `
-  <div class="kpis">
-    <div>
-      <div class="lab">Gastado</div>
-      <div class="big">${fmtCLP(totReal)}</div>
-      <div class="sub">de ${fmtCLP(totPpto)} ${usandoMeta?'de meta':'de presupuesto'} · ${Math.round(pct*100)}% usado</div>
-    </div>
-    <div class="der">
-      <div class="lab">Avance</div>
-      <div class="med">${Math.round(av.avance*100)}%</div>
-      <div class="sub">mes ${Math.round(av.cal*100)}% · TC ${Math.round(av.tc*100)}%</div>
-    </div>
-  </div>
-
-  <div class="grafico">${curvaSVG(itemsSeguidos, totPpto, av)}</div>
-  <div class="leyenda">
-    <span><i style="background:var(--jade)"></i>acumulado real</span>
-    <span><i style="background:var(--muted)"></i>ritmo del presupuesto</span>
-  </div>
-  <div class="leyenda" style="margin-top:4px">Si la curva va por encima de la línea punteada, vas gastando más rápido que el mes.</div>
-
-  <div class="proy">
-    <div>
-      <div class="t">Proyección al cierre</div>
-      <div class="v" style="color:${desvio>0?'var(--alert)':'var(--jade)'}">${fmtCLP(totProy)}</div>
-    </div>
-    <div class="d" style="color:${desvio>0?'var(--alert)':'var(--jade)'}">
-      ${desvio>0?'+':''}${fmtCLP(desvio)}<br><span style="color:var(--muted)">vs ${usandoMeta?'meta':'presupuesto'}</span>
-    </div>
-  </div>
-
-  <div class="secc">
-    <span>${verTodasCat?'Todas las líneas':'Categorías que sigues'}</span>
-    <button class="link" id="verTodas" style="padding:0">${verTodasCat?'Ver menos':'Ver todas'}</button>
-  </div>`;
-
-  filas.forEach(f=>{
-    const uso = f.ref ? Math.min(f.real/f.ref, 1) : (f.real?1:0);
-    const marca = Math.min(av.avance, 1)*100;
-    const color = f.cls==='ex' ? 'var(--alert)' : f.cls==='al' ? 'var(--amber)' : 'var(--jade)';
-    const corto = f.linea.replace('Cuentas casa — ','').replace('Comida — ','')
-                         .replace(' (Restaurante)','').replace(' (jardinero+mantención+materiales)','')
-                         .replace(' (colegiatura UF)','');
-    h += `
-    <div class="cat">
-      <div class="fila">
-        <span class="nom">${corto}</span>
-        <span class="num" data-linea="${encodeURIComponent(f.linea)}" data-ppto="${f.ppto}">
-          <b>${fmtCLP(f.real)}</b> / ${fmtCLP(f.ref)}</span>
-      </div>
-      <div class="barra">
-        <div class="relleno" style="width:${(uso*100).toFixed(1)}%;background:${color}"></div>
-        ${f.unico?'':`<div class="hoy" style="left:${marca.toFixed(1)}%"></div>`}
-      </div>
-      <div class="pie">
-        <span class="est ${f.cls}">${f.est}</span>
-        <span style="color:var(--muted)">${usandoMeta?'ppto':'meta'} ${fmtCLP(usandoMeta?f.ppto:(f.meta!==null?f.meta:f.ppto))} · proyecta ${fmtCLP(f.proy)}</span>
-      </div>
-    </div>`;
-  });
-
-  if (fuera > 0) h += `<p class="hint">Además hay ${fmtCLP(fuera)} en líneas fuera de este listado (fijas, spot o excluidas). El total capturado del período es ${fmtCLP(totMes)}.</p>`;
-  if (cuotas) h += `<p class="hint">Este mes carga además ${fmtCLP(cuotas)} en cuotas comprometidas, que no se capturan acá. Con eso el gasto del período va en ${fmtCLP(totMes + cuotas)}.</p>`;
-  if (!delPeriodo.length) h += `<p class="hint">Todavía no hay gastos cargados en este período.</p>`;
-  h += `<p class="hint">${hayMeta(per)?'Presupuesto y meta tomados del tracker de '+periodoLabel(per)+'. ':'Presupuesto base v8, cierre de agosto 2026. '} ${MESES_PPTO.indexOf(per)<0?'Este mes no tiene columna propia: usa la de diciembre. ':''}Toca una cifra de presupuesto para ajustarla solo en este mes. El avance se calcula solo: promedia el día del mes calendario con el día del ciclo de tarjeta.</p>`;
-
-  $('panelBody').innerHTML = h;
-  $('verTodas').onclick = ()=>{ verTodasCat = !verTodasCat; renderPanel(); };
-  if ($('refMeta')) $('refMeta').onclick = ()=>{ refModo='meta'; renderPanel(); };
-  if ($('refPpto')) $('refPpto').onclick = ()=>{ refModo='ppto'; renderPanel(); };
-  $('panelBody').querySelectorAll('.num').forEach(el=>{
-    el.onclick = ()=> editarPpto(el, per);
-  });
-}
-
-function editarPpto(el, per){
-  const linea = decodeURIComponent(el.dataset.linea);
-  const actual = Number(el.dataset.ppto);
-  const inp = document.createElement('input');
-  inp.className='edit'; inp.type='text'; inp.inputMode='numeric';
-  inp.value = actual ? actual.toLocaleString('es-CL') : '';
-  el.replaceWith(inp); inp.focus(); inp.select();
-  const guardar = async ()=>{
-    const v = parseInt(soloDigitos(inp.value)||'0',10);
-    if (v>0 && v!==actual){
-      ajustes.ppto = ajustes.ppto || {};
-      ajustes.ppto[per] = ajustes.ppto[per] || {};
-      ajustes.ppto[per][linea] = v;
-      await Store.set('ajustes:v1', ajustes);
-      stub(`${linea.split(' (')[0]} · presupuesto ${fmtCLP(v)}`);
-    }
-    renderPanel();
-  };
-  inp.onblur = guardar;
-  inp.onkeydown = e => { if (e.key==='Enter') inp.blur(); };
-}
-
 /* ---------------- navegación ---------------- */
 function mostrar(v){
   $('viewCapture').hidden = v!=='cap';
   $('viewList').hidden    = v!=='list';
-  $('viewPanel').hidden   = v!=='panel';
   $('viewSet').hidden     = v!=='set';
   $('tabCap').setAttribute('aria-selected', String(v==='cap'));
-  $('tabPanel').setAttribute('aria-selected', String(v==='panel'));
   $('tabList').setAttribute('aria-selected', String(v==='list'));
   if (v==='list') renderRegistro();
-  if (v==='panel') renderPanel();
 }
 
 /* ---------------- ajustes ---------------- */
@@ -1305,9 +956,7 @@ function renderAjustes(){
 
   $('save').onclick=guardar;
   $('tabCap').onclick=()=>mostrar('cap');
-  $('tabPanel').onclick=()=>mostrar('panel');
   $('tabList').onclick=()=>mostrar('list');
-  $('perPanel').onchange=renderPanel;
   $('perSel').onchange=renderRegistro;
   $('gear').onclick=()=>{ renderAjustes(); mostrar('set'); };
   $('setDone').onclick=()=>mostrar('cap');
