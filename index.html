@@ -420,7 +420,7 @@ const LINEAS = [
   'Supermercado','Comida — Feria','Comida — Panadería y varios','Comer fuera (Restaurante)',
   'Combustible','Transporte y peajes','Salud y farmacia','Gastos Casa (jardinero+mantención+materiales)','Mantención Auto',
   'Entretenimiento','Regalos y celebraciones','Ropa',
-  'Colegio (colegiatura UF)','Clases de violín','Isapre Colmena','Crédito automotriz',
+  'Colegio (colegiatura UF)','Colegio: textos y útiles','Clases de violín','Isapre Colmena','Crédito automotriz',
   'Gastos comunes','Seguros','Suscripciones digitales','Comisiones bancarias',
   'Cuentas casa — Gas','Cuentas casa — Luz','Cuentas casa — Agua','Cuentas casa — Autopistas',
   'Cuentas casa — GTD internet','Cuentas casa — Movistar/Khipu',
@@ -788,6 +788,7 @@ const MESES_PPTO = ['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12']
 const seis = v => [v,v,v,v,v,v];
 const PPTO = {
   'Colegio (colegiatura UF)'          : [1090000,1093000,1096000,1100000,1103000,1106000],
+  'Colegio: textos y útiles'          : [0,0,0,0,0,66293],
   'Clases de violín'                  : seis(90000),
   'Isapre Colmena'                    : seis(360000),
   'Crédito automotriz'                : seis(400000),
@@ -817,7 +818,7 @@ const PPTO = {
   'Colchón imprevistos'               : seis(100000)
 };
 /* líneas de monto fijo: se pagan de una vez, no acumulan durante el mes */
-const PAGO_UNICO = new Set(['Colegio (colegiatura UF)','Clases de violín','Isapre Colmena','Crédito automotriz',
+const PAGO_UNICO = new Set(['Colegio (colegiatura UF)','Colegio: textos y útiles','Clases de violín','Isapre Colmena','Crédito automotriz',
   'Gastos comunes','Seguros','Cuentas casa — Gas','Cuentas casa — Luz','Cuentas casa — Agua',
   'Cuentas casa — GTD internet','Viaje Amanda (Raitrai)']);
 /* las que Franklin sigue de cerca: variables y con margen de gestión */
